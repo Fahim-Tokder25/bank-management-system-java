@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-badge">BMS</div>
+                <div>
+                    <h1>Bank Management System</h1>
+                    <p class="subtitle">Java Socket &amp; Web Banking Console</p>
+                </div>
+            </div>
+            <div id="connectionBadge" class="status-pill checking">
+                <span class="dot"></span>
+                <span id="connectionText">Checking Java Server...</span>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <nav class="menu-panel" aria-label="Banking Operations">
+                <h2>Operations</h2>
+                <button class="menu-btn active" data-tab="create">
+                    <span class="num">01</span>
+                    <span>Create Account</span>
+                </button>
+                <button class="menu-btn" data-tab="deposit">
+                    <span class="num">02</span>
+                    <span>Deposit Money</span>
+                </button>
+                <button class="menu-btn" data-tab="withdraw">
+                    <span class="num">03</span>
+                    <span>Withdraw Money</span>
+                </button>
+                <button class="menu-btn" data-tab="balance">
+                    <span class="num">04</span>
+                    <span>Check Balance</span>
+                </button>
+                <button class="menu-btn" data-tab="details">
+                    <span class="num">05</span>
+                    <span>Account Details</span>
+                </button>
+
+                <div class="rules-box">
+                    <h3>Account Rules</h3>
+                    <ul>
+                        <li>Minimum initial balance: <strong>500</strong></li>
+                        <li>Savings minimum balance: <strong>500</strong></li>
+                        <li>Current minimum balance: <strong>1000</strong></li>
+                        <li>Max accounts in storage: <strong>100</strong></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <section class="workspace">
+                <div class="card form-card">
+                    <!-- 1. Create Account -->
+                    <form id="form-create" class="op-form active" data-endpoint="/api/create">
+                        <div class="card-header">
+                            <h2>1. Create Account</h2>
+                            <p>Open a new Savings or Current account.</p>
+                        </div>
+                        <div class="field-grid">
+                            <label class="field">
+                                <span>Account Number</span>
+                                <input type="number" name="number" placeholder="e.g. 1001" required>
+                            </label>
+                            <label class="field">
+                                <span>Account Holder Name</span>
+                                <input type="text" name="name" placeholder="e.g. Rahim Uddin" required>
+                            </label>
+                            <label class="field">
+                                <span>Create 4-digit PIN</span>
+                                <input type="password" name="pin" inputmode="numeric" placeholder="e.g. 1234" required>
+                            </label>
+                            <label class="field">
+                                <span>Initial Balance</span>
+                                <input type="number" name="balance" step="0.01" placeholder="Minimum 500" required>
+                            </label>
+                            <label class="field full">
+                                <span>Account Type</span>
+                                <select name="type" required>
+                                    <option value="S">Savings Account (S)</option>
+                                    <option value="C">Current Account (C)</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button type="submit" class="primary-btn">Create Account</button>
+                    </form>
+
+                    <!-- 2. Deposit Money -->
+                    <form id="form-deposit" class="op-form" data-endpoint="/api/deposit">
+                        <div class="card-header">
+                            <h2>2. Deposit Money</h2>
+                            <p>Add funds into an existing account.</p>
+                        </div>
+                        <div class="field-grid">
+                            <label class="field">
+                                <span>Account Number</span>
+                                <input type="number" name="number" placeholder="e.g. 1001" required>
+                            </label>
+                            <label class="field">
+                                <span>Enter PIN</span>
+                                <input type="password" name="pin" inputmode="numeric" placeholder="4-digit PIN" required>
+                            </label>
+                            <label class="field full">
+                                <span>Deposit Amount</span>
+                                <input type="number" name="amount" step="0.01" placeholder="Enter amount" required>
+                            </label>
+                        </div>
+                        <button type="submit" class="primary-btn">Deposit Money</button>
+                    </form>
+
+                    <!-- 3. Withdraw Money -->
+                    <form id="form-withdraw" class="op-form" data-endpoint="/api/withdraw">
+                        <div class="card-header">
+                            <h2>3. Withdraw Money</h2>
+                            <p>Withdraw while maintaining minimum balance rules.</p>
+                        </div>
+                        <div class="field-grid">
+                            <label class="field">
+                                <span>Account Number</span>
+                                <input type="number" name="number" placeholder="e.g. 1001" required>
+                            </label>
+                            <label class="field">
+                                <span>Enter PIN</span>
+                                <input type="password" name="pin" inputmode="numeric" placeholder="4-digit PIN" required>
+                            </label>
+                            <label class="field full">
+                                <span>Withdrawal Amount</span>
+                                <input type="number" name="amount" step="0.01" placeholder="Enter amount" required>
+                            </label>
+                        </div>
+                        <button type="submit" class="primary-btn">Withdraw Money</button>
+                    </form>
+
+                    <!-- 4. Check Balance -->
+                    <form id="form-balance" class="op-form" data-endpoint="/api/balance">
+                        <div class="card-header">
+                            <h2>4. Check Balance</h2>
+                            <p>Verify your current available balance.</p>
+                        </div>
+                        <div class="field-grid">
+                            <label class="field">
+                                <span>Account Number</span>
+                                <input type="number" name="number" placeholder="e.g. 1001" required>
+                            </label>
+                            <label class="field">
+                                <span>Enter PIN</span>
+                                <input type="password" name="pin" inputmode="numeric" placeholder="4-digit PIN" required>
+                            </label>
+                        </div>
+                        <button type="submit" class="primary-btn">Check Balance</button>
+                    </form>
+
+                    <!-- 5. Account Details -->
+                    <form id="form-details" class="op-form" data-endpoint="/api/details">
+                        <div class="card-header">
+                            <h2>5. Account Details</h2>
+                            <p>Inspect full account summary and type.</p>
+                        </div>
+                        <div class="field-grid">
+                            <label class="field">
+                                <span>Account Number</span>
+                                <input type="number" name="number" placeholder="e.g. 1001" required>
+                            </label>
+                            <label class="field">
+                                <span>Enter PIN</span>
+                                <input type="password" name="pin" inputmode="numeric" placeholder="4-digit PIN" required>
+                            </label>
+                        </div>
+                        <button type="submit" class="primary-btn">View Details</button>
+                    </form>
+                </div>
+
+                <div class="card response-card">
+                    <div class="response-header">
+                        <h3>Server Response</h3>
+                        <span id="responseTag" class="response-tag">READY</span>
+                    </div>
+                    <pre id="serverOutput" class="server-output">Waiting for an operation...</pre>
+
+                    <div class="log-section">
+                        <div class="log-header">
+                            <h4>Recent Activity</h4>
+                            <button id="clearLogBtn" type="button" class="link-btn">Clear</button>
+                        </div>
+                        <ul id="activityLog" class="activity-log">
+                            <li class="empty-log">No transactions yet.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const apiBase = window.location.protocol.startsWith("http") ? "" : "http://localhost:8080";
+            let backendConnected = false;
+
+            // Mirror of Bank.java for static/GitHub Pages preview when WebServer.java isn't running
+            const demoAccounts = [];
+
+            const menuButtons = document.querySelectorAll(".menu-btn");
+            const forms = document.querySelectorAll(".op-form");
+            const serverOutput = document.getElementById("serverOutput");
+            const responseTag = document.getElementById("responseTag");
+            const activityLog = document.getElementById("activityLog");
+            const connectionBadge = document.getElementById("connectionBadge");
+            const connectionText = document.getElementById("connectionText");
+
+            async function checkBackend() {
+                try {
+                    const res = await fetch(apiBase + "/api/health");
+                    if (res.ok) {
+                        backendConnected = true;
+                        connectionBadge.className = "status-pill online";
+                        connectionText.textContent = "Java Server Connected";
+                        return;
+                    }
+                } catch (err) {
+                    // Fallback to browser demo mode
+                }
+                backendConnected = false;
+                connectionBadge.className = "status-pill demo";
+                connectionText.textContent = "Preview Mode (Start WebServer.java for Live Java)";
+            }
+
+            menuButtons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const tab = btn.getAttribute("data-tab");
+                    menuButtons.forEach(function (b) { b.classList.remove("active"); });
+                    forms.forEach(function (f) { f.classList.remove("active"); });
+                    btn.classList.add("active");
+                    document.getElementById("form-" + tab).classList.add("active");
+                });
+            });
+
+            document.getElementById("clearLogBtn").addEventListener("click", function () {
+                activityLog.innerHTML = '<li class="empty-log">No transactions yet.</li>';
+            });
+
+            function addLog(title, text) {
+                const empty = activityLog.querySelector(".empty-log");
+                if (empty) empty.remove();
+                const li = document.createElement("li");
+                const time = new Date().toLocaleTimeString();
+                li.innerHTML = "<strong>" + title + "</strong> <span>" + time + "</span><p>" +
+                    text.replace(/</g, "&lt;").replace(/\n/g, " — ") + "</p>";
+                activityLog.prepend(li);
+            }
+
+            function runDemo(endpoint, data) {
+                const num = parseInt(data.get("number"), 10);
+                const pin = parseInt(data.get("pin"), 10);
+
+                if (endpoint === "/api/create") {
+                    const name = (data.get("name") || "").trim();
+                    const balance = parseFloat(data.get("balance"));
+                    const type = data.get("type") || "C";
+                    if (isNaN(num) || isNaN(pin) || isNaN(balance) || !name) {
+                        return "Invalid input! Please enter correct data.";
+                    }
+                    if (demoAccounts.length >= 100) return "Bank Storage id full";
+                    if (demoAccounts.some(function (a) { return a.accountNumber === num; })) {
+                        return "Account number already exists";
+                    }
+                    if (balance < 500) return "Initial Balance must be at least 500.";
+                    demoAccounts.push({
+                        accountNumber: num,
+                        name: name,
+                        pin: pin,
+                        balance: balance,
+                        accountType: type.toUpperCase() === "S" ? "Savings Account" : "Current Account"
+                    });
+                    return "Account created successfully";
+                }
+
+                const acc = demoAccounts.find(function (a) { return a.accountNumber === num; });
+                if (endpoint === "/api/deposit") {
+                    const amount = parseFloat(data.get("amount"));
+                    if (!acc) return "Account not found";
+                    if (acc.pin !== pin) return "Wrong pin";
+                    if (isNaN(amount) || amount <= 0) return "Invalid deposit amount";
+                    acc.balance += amount;
+                    return "Deposit successful.\nCurrent Balance: " + acc.balance;
+                }
+
+                if (endpoint === "/api/withdraw") {
+                    const amount = parseFloat(data.get("amount"));
+                    if (!acc) return "Account not found";
+                    if (acc.pin !== pin) return "Wrong pin";
+                    const isSavings = acc.accountType === "Savings Account";
+                    const minBal = isSavings ? 500 : 1000;
+                    if (isNaN(amount) || amount <= 0) {
+                        return isSavings ? "Invalid amount" : "Invalid Withdrawal amount";
+                    }
+                    if (acc.balance - amount < minBal) {
+                        return "Withdrawal denied. Minimum balance of " + minBal + " must be maintained";
+                    }
+                    acc.balance -= amount;
+                    return "Withdrawal Successful.\nRemaining Balance: " + acc.balance;
+                }
+
+                if (endpoint === "/api/balance") {
+                    if (!acc) return "Account not found";
+                    if (acc.pin !== pin) return "Wrong PIN";
+                    return "Current Balance: " + acc.balance;
+                }
+
+                if (endpoint === "/api/details") {
+                    if (!acc) return "Account not found.";
+                    if (acc.pin !== pin) return "Wrong PIN";
+                    return "Account Number: " + acc.accountNumber +
+                        " | Name: " + acc.name +
+                        " | Account Type: " + acc.accountType +
+                        " | Balance: " + acc.balance;
+                }
+                return "Invalid operation";
+            }
+
+            forms.forEach(function (form) {
+                form.addEventListener("submit", async function (e) {
+                    e.preventDefault();
+                    const endpoint = form.getAttribute("data-endpoint");
+                    const title = form.querySelector("h2").textContent;
+                    const formData = new URLSearchParams(new FormData(form));
+
+                    responseTag.textContent = "PROCESSING";
+                    responseTag.className = "response-tag";
+
+                    let reply = "";
+                    let isError = false;
+
+                    if (backendConnected) {
+                        try {
+                            const res = await fetch(apiBase + endpoint, {
+                                method: "POST",
+                                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                                body: formData.toString()
+                            });
+                            reply = await res.text();
+                            isError = !res.ok;
+                        } catch (err) {
+                            reply = "Cannot connect to server.";
+                            isError = true;
+                        }
+                    } else {
+                        reply = runDemo(endpoint, formData);
+                    }
+
+                    const lowered = reply.toLowerCase();
+                    if (isError || lowered.includes("wrong") || lowered.includes("denied") ||
+                        lowered.includes("invalid") || lowered.includes("not found") ||
+                        lowered.includes("exists") || lowered.includes("at least") ||
+                        lowered.includes("full")) {
+                        responseTag.textContent = "NOTICE";
+                        responseTag.className = "response-tag warn";
+                    } else {
+                        responseTag.textContent = "SUCCESS";
+                        responseTag.className = "response-tag ok";
+                    }
+
+                    serverOutput.textContent = "SERVER: " + reply;
+                    addLog(title, reply);
+                });
+            });
+
+            checkBackend();
+        })();
+    </script>
+</body>
+</html>
